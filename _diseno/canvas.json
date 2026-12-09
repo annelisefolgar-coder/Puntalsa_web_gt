@@ -1,0 +1,88 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-23T22:30:00Z"
+ },
+ "title": "Puntalsa · Website Guatemala",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 7200,
+   "title": "Homepage",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Andamio-fachada.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 5540,
+   "title": "Landing · Andamio de fachada",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Andamio-multidireccional.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 5100,
+   "title": "Landing · Andamio multidireccional Layher",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Andamio-colgante.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 4600,
+   "title": "Landing · Andamio colgante eléctrico",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Andamio-tradicional.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 5800,
+   "title": "Landing · Andamio tradicional",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Puntales-telescopicos.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 5200,
+   "title": "Landing · Puntales telescópicos certificados",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Encofrado-cimbra.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 3900,
+   "title": "Landing · Encofrado y cimbra",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Andamio-fachada.dc.html",
+  "Andamio-multidireccional.dc.html",
+  "Andamio-colgante.dc.html",
+  "Andamio-tradicional.dc.html",
+  "Puntales-telescopicos.dc.html",
+  "Encofrado-cimbra.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

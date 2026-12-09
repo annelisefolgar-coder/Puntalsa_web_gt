@@ -1,0 +1,39 @@
+/* Puntalsa · estilos compartidos del sitio */
+img { max-width: 100%; }
+
+/* Menú de productos */
+.prod-wrap { position: relative; }
+.pm-cat { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 22px 13px 20px; cursor: default; color: #111315; border-left: 3px solid transparent; }
+.pm-cat.is-on { background: #f4f4f2; color: #ca292c; border-left-color: #ca292c; }
+.pm-item { display: flex; align-items: baseline; gap: 12px; padding: 11px 26px; color: #111315; font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.pm-item:hover { background: #f4f4f2; color: #ca292c; }
+.pm-list[hidden], .prod-menu[hidden], .cat-modal[hidden], .cat-sent[hidden], .cat-form[hidden], .cat-error[hidden] { display: none !important; }
+
+/* Botón de menú en móvil */
+.nav-toggle { display: none; width: 44px; height: 44px; border: 1px solid #d0d0cd; background: #fff; color: #111315; align-items: center; justify-content: center; cursor: pointer; }
+
+@media (max-width: 980px) {
+  header > div { flex-wrap: wrap; height: auto !important; padding-top: 12px !important; padding-bottom: 12px !important; gap: 12px !important; }
+  header > div > a:first-child img { height: 44px !important; width: auto !important; }
+  .nav-toggle { display: inline-flex; margin-left: auto; }
+  header nav { display: none !important; order: 3; width: 100%; flex-direction: column; align-items: stretch !important; gap: 0 !important; padding: 8px 0 4px; border-top: 1px solid #e2e2de; }
+  header.nav-open nav { display: flex !important; }
+  header nav > a, header nav .prod-wrap > a { padding: 14px 0 !important; border-bottom: 1px solid #eeeeeb !important; }
+  .prod-menu { position: static !important; width: 100% !important; margin-top: 0 !important; grid-template-columns: 1fr !important; box-shadow: none !important; }
+  .prod-wrap { flex-direction: column; align-items: stretch !important; }
+}
+
+@media (max-width: 640px) {
+  [style*="padding:0 40px"], [style*="padding: 0 40px"] { padding-left: 20px !important; padding-right: 20px !important; }
+  section > div[style*="padding:"] { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+@media (max-width: 760px) {
+  /* En móvil, todas las rejillas pasan a una columna */
+  [style*="grid-template-columns"]:not(.keep-grid) { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="grid-template-columns"]:not(.keep-grid) > * { min-width: 0; }
+  /* Barra superior: solo el teléfono */
+  body > div > div:first-child > div > span:first-child { display: none !important; }
+  body > div > div:first-child a[href*="google.com/maps"] { display: none !important; }
+  h1 { font-size: min(40px, 10.5vw) !important; }
+}
