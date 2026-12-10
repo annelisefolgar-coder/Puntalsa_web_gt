@@ -21,7 +21,6 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 - Señalar riesgos de contenido (logos de terceros en fotos, origen del producto contradictorio, etc.).
 
 ## Pendientes conocidos
-- Encofrado y cimbra: faltan las 3 fotos (hero, vigas H20, encofrado modular), todas 4:5.
 - Puntal B40: falta peso y origen.
 - Formularios: hoy van por WhatsApp; opción de conectar un servicio de formularios para correo.
 - Landings aún sin hacer: elevador de personal y carga, torre grúa, plataforma receptora, guarda cuerpos, tubos de descarga, EasyDeck (hoy enlazan a project.puntalsa.com).
