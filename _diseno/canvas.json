@@ -1,88 +1,107 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-11-23T22:30:00Z"
- },
- "title": "Puntalsa · Website Guatemala",
- "launch": {
-  "view": "canvas"
- },
- "pages": [],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 7200,
-   "title": "Homepage",
-   "expand": "fill",
-   "is_interactive": true
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Andamio-colgante.dc.html": {
+      "expand": "fill",
+      "h": 4600,
+      "is_interactive": true,
+      "title": "Landing · Andamio colgante eléctrico",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Andamio-fachada.dc.html": {
+      "expand": "fill",
+      "h": 5540,
+      "is_interactive": true,
+      "title": "Landing · Andamio de fachada",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Andamio-multidireccional.dc.html": {
+      "expand": "fill",
+      "h": 5100,
+      "is_interactive": true,
+      "title": "Landing · Andamio multidireccional Layher",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Andamio-tradicional.dc.html": {
+      "expand": "fill",
+      "h": 5800,
+      "is_interactive": true,
+      "title": "Landing · Andamio tradicional",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Encofrado-cimbra.dc.html": {
+      "expand": "fill",
+      "h": 3900,
+      "is_interactive": true,
+      "title": "Landing · Encofrado y cimbra",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 7200,
+      "is_interactive": true,
+      "title": "Homepage",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Puntales-telescopicos.dc.html": {
+      "expand": "fill",
+      "h": 5200,
+      "is_interactive": true,
+      "title": "Landing · Puntales telescópicos certificados",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Easydeck.dc.html": {
+      "expand": "fill",
+      "h": 4300,
+      "is_interactive": true,
+      "title": "Landing · Sistema EasyDeck",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    }
   },
-  "Andamio-fachada.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 5540,
-   "title": "Landing · Andamio de fachada",
-   "expand": "fill",
-   "is_interactive": true
+  "createdOnFiles": {
+    "at": "2026-11-23T22:30:00Z",
+    "v": 1
   },
-  "Andamio-multidireccional.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 5100,
-   "title": "Landing · Andamio multidireccional Layher",
-   "expand": "fill",
-   "is_interactive": true
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
   },
-  "Andamio-colgante.dc.html": {
-   "x": 4560,
-   "y": 0,
-   "w": 1440,
-   "h": 4600,
-   "title": "Landing · Andamio colgante eléctrico",
-   "expand": "fill",
-   "is_interactive": true
+  "notes": {
+    "shape-peagun": {
+      "h": 120,
+      "kind": "rect",
+      "w": 120,
+      "x": 5454,
+      "y": 7043
+    }
   },
-  "Andamio-tradicional.dc.html": {
-   "x": 6080,
-   "y": 0,
-   "w": 1440,
-   "h": 5800,
-   "title": "Landing · Andamio tradicional",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Puntales-telescopicos.dc.html": {
-   "x": 7600,
-   "y": 0,
-   "w": 1440,
-   "h": 5200,
-   "title": "Landing · Puntales telescópicos certificados",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Encofrado-cimbra.dc.html": {
-   "x": 9120,
-   "y": 0,
-   "w": 1440,
-   "h": 3900,
-   "title": "Landing · Encofrado y cimbra",
-   "expand": "fill",
-   "is_interactive": true
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Andamio-fachada.dc.html",
-  "Andamio-multidireccional.dc.html",
-  "Andamio-colgante.dc.html",
-  "Andamio-tradicional.dc.html",
-  "Puntales-telescopicos.dc.html",
-  "Encofrado-cimbra.dc.html"
- ],
- "notes": {},
- "designSystems": []
+  "order": [
+    "Main.dc.html",
+    "Andamio-fachada.dc.html",
+    "Andamio-multidireccional.dc.html",
+    "Andamio-colgante.dc.html",
+    "Andamio-tradicional.dc.html",
+    "Puntales-telescopicos.dc.html",
+    "Encofrado-cimbra.dc.html",
+    "Easydeck.dc.html"
+  ],
+  "pages": [],
+  "title": "Puntalsa · Website Guatemala"
 }
