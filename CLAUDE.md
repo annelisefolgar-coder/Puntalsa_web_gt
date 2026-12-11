@@ -4,7 +4,7 @@ Sitio estático (HTML + CSS + JS, sin build) de Puntalsa, Guatemala: andamios, p
 Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente de verdad del sitio.
 
 ## Archivos
-- Páginas: `index.html` y una landing por producto (`andamio-*.html`, `puntales-telescopicos.html`, `encofrado-y-cimbra.html`, `sistema-easydeck.html`).
+- Páginas: `index.html` y una landing por producto (`andamio-*.html`, `puntales-telescopicos.html`, `encofrado-y-cimbra.html`, `sistema-easydeck.html`, `elevador-personal-y-carga.html`).
 - `assets/site.css` y `assets/site.js`: menú de productos (lista `MENU` replicada en el HTML de cada página), menú móvil, modal del catálogo, formulario de cotización (abre WhatsApp, número 50266446325) y blog de la homepage.
 - `assets/img/`: fotos y logos ya recortados y optimizados.
 - `_diseno/`: respaldo de los artboards de Claude Design (`.dc.html` + `canvas.json`), solo referencia.
@@ -23,5 +23,5 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 ## Pendientes conocidos
 - Puntal B40: falta peso y origen.
 - Formularios: hoy van por WhatsApp; opción de conectar un servicio de formularios para correo.
-- Landings aún sin hacer: elevador de personal y carga, torre grúa, plataforma receptora, guarda cuerpos, tubos de descarga (hoy enlazan a project.puntalsa.com).
+- Landings aún sin hacer: torre grúa, plataforma receptora, guarda cuerpos, tubos de descarga (hoy enlazan a project.puntalsa.com).
 - Dominio propio: pendiente de configurar (archivo CNAME + DNS) cuando la clienta lo apruebe.
