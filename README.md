@@ -8,6 +8,7 @@ Es HTML, CSS y JavaScript puro: no necesita compilación ni dependencias.
 | Archivo | Página |
 |---|---|
 | `index.html` | Homepage |
+| `acerca-de.html` | Acerca de (quiénes somos, acompañamiento, valores, misión y visión) |
 | `andamio-de-fachada.html` | Andamio de fachada certificado |
 | `andamio-multidireccional.html` | Andamio multidireccional Layher |
 | `andamio-colgante.html` | Andamio colgante eléctrico |
