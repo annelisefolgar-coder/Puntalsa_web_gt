@@ -41,7 +41,58 @@
     });
   }
 
-  /* ---------- Modal del catálogo PDF ---------- */
+  /* ---------- Catálogo PDF: formulario (nombre + correo) y descarga ---------- */
+  var PDF = 'assets/catalogo-puntalsa-2026.pdf';
+  // Cada solicitud llega por correo a ventas vía FormSubmit (sitio estático, sin servidor propio).
+  // La primera vez, FormSubmit manda a ventas1 un correo de activación que hay que confirmar.
+  var LEAD_URL = 'https://formsubmit.co/ajax/ventas1@puntalsa.com';
+  var LEAD_CC = 'ventas3@puntalsa.com';
+  function sendLead(name, email) {
+    if (!window.fetch) return;
+    fetch(LEAD_URL, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Descarga del catálogo 2026 · ' + name,
+        _cc: LEAD_CC,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false',
+        Nombre: name,
+        Correo: email,
+        Pagina: location.href
+      })
+    }).catch(function () {});
+  }
+  function downloadPdf() {
+    var a = document.createElement('a');
+    a.href = PDF;
+    a.download = 'Catalogo-Puntalsa-2026.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  function catSubmit(scope) {
+    var name = scope.querySelector('.cat-name').value.trim();
+    var email = scope.querySelector('.cat-email').value.trim();
+    var err = scope.querySelector('.cat-error');
+    var msg = '';
+    if (!name) msg = 'Escribe tu nombre';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) msg = 'Escribe un correo válido';
+    if (msg) { err.querySelector('.cat-error-msg').textContent = msg; err.hidden = false; return; }
+    err.hidden = true;
+    sendLead(name, email);
+    downloadPdf();
+    scope.querySelector('.cat-form').hidden = true;
+    scope.querySelector('.cat-sent').hidden = false;
+  }
+  document.querySelectorAll('[data-cat-scope]').forEach(function (scope) {
+    var form = scope.querySelector('form.cat-form');
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); catSubmit(scope); });
+    else scope.querySelectorAll('[data-submit-cat]').forEach(function (b) { b.addEventListener('click', function () { catSubmit(scope); }); });
+  });
+
   var modal = document.querySelector('.cat-modal');
   function openCat(e) {
     if (e) e.preventDefault();
@@ -59,32 +110,25 @@
       el.addEventListener('click', function (e) { if (el.hasAttribute('data-backdrop') && e.target !== el) return; closeCat(); });
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeCat(); });
-    var sub = modal.querySelector('[data-submit-cat]');
-    if (sub) sub.addEventListener('click', function () {
-      var name = modal.querySelector('.cat-name').value.trim();
-      var email = modal.querySelector('.cat-email').value.trim();
-      var err = modal.querySelector('.cat-error');
-      var msg = '';
-      if (!name) msg = 'Escribe tu nombre';
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) msg = 'Correo no válido';
-      if (msg) { err.querySelector('.cat-error-msg').textContent = msg; err.hidden = false; return; }
-      err.hidden = true;
-      modal.querySelectorAll('.cat-email-out').forEach(function (s) { s.textContent = email; });
-      modal.querySelector('.cat-form').hidden = true;
-      modal.querySelector('.cat-sent').hidden = false;
-      // Por ahora la solicitud llega por WhatsApp (sitio estático, sin servidor de correo).
-      window.open(wa('Hola PUNTALSA, soy ' + name + ' (' + email + '). Quisiera recibir el catálogo PDF.'), '_blank', 'noopener');
+    modal.querySelectorAll('.cat-name, .cat-email').forEach(function (i) {
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); catSubmit(modal); } });
     });
   }
 
   /* ---------- Formulario de cotización -> WhatsApp ---------- */
   document.querySelectorAll('[data-quote]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var box = btn.closest('section') || document;
-      var v = Array.prototype.map.call(box.querySelectorAll('input, select, textarea'), function (el) { return (el.value || '').trim(); });
+      var box = btn.closest('[data-quote-scope]') || btn.closest('section') || document;
+      var fields = box.querySelectorAll('input, select, textarea');
+      for (var i = 0; i < fields.length; i++) {
+        if (fields[i].required && !fields[i].value.trim()) { fields[i].reportValidity ? fields[i].reportValidity() : fields[i].focus(); return; }
+      }
       var labels = ['Nombre', 'Apellidos', 'Correo', 'Teléfono', 'Producto', 'Mensaje'];
-      var lines = ['Hola PUNTALSA, quiero solicitar una cotización.'];
-      v.forEach(function (x, i) { if (x && x !== 'Seleccionar') lines.push((labels[i] || 'Dato') + ': ' + x); });
+      var lines = [box.getAttribute && box.getAttribute('data-quote-intro') || 'Hola PUNTALSA, quiero solicitar una cotización.'];
+      Array.prototype.forEach.call(fields, function (el, i) {
+        var x = (el.value || '').trim();
+        if (x && x !== 'Seleccionar') lines.push((el.getAttribute('data-label') || labels[i] || 'Dato') + ': ' + x);
+      });
       window.open(wa(lines.join('\n')), '_blank', 'noopener');
     });
   });

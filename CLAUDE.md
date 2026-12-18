@@ -5,7 +5,9 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 
 ## Archivos
 - Páginas: `index.html` y una landing por producto (`andamio-*.html`, `puntales-telescopicos.html`, `encofrado-y-cimbra.html`, `sistema-easydeck.html`, `elevador-personal-y-carga.html`, `torre-grua.html`).
-- `assets/site.css` y `assets/site.js`: menú de productos (lista `MENU` replicada en el HTML de cada página), menú móvil, modal del catálogo, formulario de cotización (abre WhatsApp, número 50266446325) y blog de la homepage.
+- `contacto.html`: formulario "Escríbenos" (por WhatsApp, a petición de la clienta), canales, catálogo y mapa con el pin exacto (Google Maps `maps.app.goo.gl/tz1N9YJ3KxGXFpER9`, Waze `waze.com/ul/h9fxdtw9mg`, coordenadas 14.5386403,-90.4593254).
+- `assets/site.css` y `assets/site.js`: menú de productos (lista `MENU` replicada en el HTML de cada página), menú móvil, catálogo PDF, formulario de cotización (abre WhatsApp, número 50266446325) y blog de la homepage.
+- Catálogo: `assets/catalogo-puntalsa-2026.pdf` (versión comprimida del original de 36 MB). Se descarga tras pedir nombre y correo (modal en todas las páginas y formulario en Contacto); cada solicitud llega por FormSubmit a ventas1@puntalsa.com con copia a ventas3@puntalsa.com. FormSubmit requiere confirmar una vez el correo de activación que llega a ventas1.
 - `assets/img/`: fotos y logos ya recortados y optimizados.
 - `_diseno/`: respaldo de los artboards de Claude Design (`.dc.html` + `canvas.json`), solo referencia.
 
@@ -22,6 +24,6 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 
 ## Pendientes conocidos
 - Puntal B40: falta peso y origen.
-- Formularios: hoy van por WhatsApp; opción de conectar un servicio de formularios para correo.
-- Landings aún sin hacer: plataforma receptora, guarda cuerpos, tubos de descarga (hoy enlazan a project.puntalsa.com).
+- Formulario del catálogo: confirmar la activación de FormSubmit en ventas1@puntalsa.com.
+- Blog: el menú aún enlaza a project.puntalsa.com/blog.
 - Dominio propio: pendiente de configurar (archivo CNAME + DNS) cuando la clienta lo apruebe.
