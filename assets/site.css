@@ -7,7 +7,7 @@ img { max-width: 100%; }
 .pm-cat.is-on { background: #f4f4f2; color: #ca292c; border-left-color: #ca292c; }
 .pm-item { display: flex; align-items: baseline; gap: 12px; padding: 11px 26px; color: #111315; font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .pm-item:hover { background: #f4f4f2; color: #ca292c; }
-.pm-list[hidden], .prod-menu[hidden], .cat-modal[hidden], .cat-sent[hidden], .cat-form[hidden], .cat-error[hidden] { display: none !important; }
+.pm-list[hidden], .prod-menu[hidden], .cat-modal[hidden], .cat-sent[hidden], .cat-form[hidden], .cat-error[hidden], .mail-fields[hidden], .mail-sent[hidden], .mail-error[hidden] { display: none !important; }
 
 /* Botón de menú en móvil */
 .nav-toggle { display: none; width: 44px; height: 44px; border: 1px solid #d0d0cd; background: #fff; color: #111315; align-items: center; justify-content: center; cursor: pointer; }

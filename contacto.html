@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto · Puntalsa</title>
-<meta name="description" content="Contacta a Puntalsa Guatemala: WhatsApp y teléfono +502 6644 6325, ventas1@puntalsa.com. Km 16.5 Carretera a El Salvador. Descarga el catálogo 2026.">
+<meta name="description" content="Contacta a Puntalsa Guatemala: WhatsApp y teléfono +502 6644 6325, gcomercial@puntalsa.com. Km 16.5 Carretera a El Salvador. Descarga el catálogo 2026.">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
 <style>
@@ -129,9 +129,10 @@
         </div>
       </div>
 
-      <div id="cotizacion" data-quote-scope data-quote-intro="Hola PUNTALSA, les escribo desde la página de contacto." style="flex:1 1 480px;min-width:0;background:#fff;color:#111315;padding:44px 44px 48px;border:1px solid #c6c6c2;box-shadow:0 34px 60px -40px rgba(17,19,21,.45);scroll-margin-top:120px">
+      <div id="cotizacion" data-mail-form style="flex:1 1 480px;min-width:0;background:#fff;color:#111315;padding:44px 44px 48px;border:1px solid #c6c6c2;box-shadow:0 34px 60px -40px rgba(17,19,21,.45);scroll-margin-top:120px">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ca292c;margin-bottom:10px">Formulario</div>
         <h2 style="font-size:26px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:30px">Escríbenos</h2>
+        <div class="mail-fields">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px">
           <label style="display:flex;flex-direction:column;gap:8px">
             <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#494949">Nombre *</span>
@@ -177,8 +178,17 @@
             <textarea data-label="Mensaje" rows="4" placeholder="Tipo de obra, cantidades, fechas…" required="" style="border:1px solid #d5d5d7;background:#fff;padding:14px 15px;font-size:15px;line-height:1.5;color:#111315;outline:none;resize:vertical" data-fx="k1"></textarea>
           </label>
         </div>
-        <button type="button" data-quote style="margin-top:26px;width:100%;background:#ca292c;color:#fff;border:none;padding:20px;font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer" data-fx="k2">Enviar por WhatsApp</button>
+        <div class="mail-error" hidden style="margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;line-height:1.5;color:#ca292c"><span class="mail-error-msg"></span></div>
+        <button type="button" data-mail-submit style="margin-top:26px;width:100%;background:#ca292c;color:#fff;border:none;padding:20px;font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer" data-fx="k2">Enviar mensaje</button>
         <p style="margin-top:14px;font-size:13px;line-height:1.5;color:#494949">No compartimos tus datos ni enviamos spam.</p>
+        </div>
+        <div class="mail-sent" hidden style="padding:28px 0 8px;display:flex;gap:18px;align-items:flex-start">
+          <span style="flex:none;width:48px;height:48px;border:1px solid #ca292c;color:#ca292c;display:flex;align-items:center;justify-content:center;font-size:20px" aria-hidden="true">✓</span>
+          <div>
+            <div style="font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em">Mensaje enviado</div>
+            <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#494949">Gracias. Te respondemos en menos de 24 h.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -212,9 +222,8 @@
           <span style="width:52px;height:52px;border:1px solid #111315;display:flex;align-items:center;justify-content:center">
             <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg>
           </span>
-          <span style="margin-top:auto;padding-top:48px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#494949">Escríbenos · ventas</span>
-          <a href="mailto:ventas1@puntalsa.com" style="margin-top:10px;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#111315" data-fx="k0">ventas1@puntalsa.com</a>
-          <a href="mailto:ventas3@puntalsa.com" style="margin-top:6px;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#111315" data-fx="k0">ventas3@puntalsa.com</a>
+          <span style="margin-top:auto;padding-top:48px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#494949">Escríbenos por correo</span>
+          <a href="mailto:gcomercial@puntalsa.com" style="margin-top:10px;font-size:24px;font-weight:800;letter-spacing:-.01em;color:#111315;overflow-wrap:anywhere" data-fx="k0">gcomercial@puntalsa.com</a>
         </div>
       </div>
     </div>

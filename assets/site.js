@@ -115,6 +115,51 @@
     });
   }
 
+  /* ---------- Formulario "Escríbenos" de Contacto -> correo (FormSubmit) ---------- */
+  var MAIL_URL = 'https://formsubmit.co/ajax/gcomercial@puntalsa.com';
+  document.querySelectorAll('[data-mail-form]').forEach(function (box) {
+    var btn = box.querySelector('[data-mail-submit]');
+    var err = box.querySelector('.mail-error');
+    function fail(msg) { err.querySelector('.mail-error-msg').textContent = msg; err.hidden = false; }
+    btn.addEventListener('click', function () {
+      var fields = box.querySelectorAll('input, select, textarea');
+      var data = {}, name = '', email = '';
+      for (var i = 0; i < fields.length; i++) {
+        var el = fields[i], v = (el.value || '').trim();
+        if (el.required && !v) { if (el.reportValidity) el.reportValidity(); else el.focus(); return; }
+        if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { fail('Escribe un correo válido'); el.focus(); return; }
+        var key = el.getAttribute('data-label') || ('Dato ' + (i + 1));
+        if (v && v !== 'Seleccionar') data[key] = v;
+        if (key === 'Nombre') name = v;
+        if (key === 'Correo') email = v;
+      }
+      err.hidden = true;
+      data._subject = 'Mensaje desde la web · ' + name;
+      data._replyto = email;
+      data._template = 'table';
+      data._captcha = 'false';
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = 'Enviando…';
+      fetch(MAIL_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && String(j.success) !== 'false'; }); })
+        .catch(function () { return false; })
+        .then(function (ok) {
+          btn.disabled = false;
+          btn.textContent = label;
+          if (ok) {
+            box.querySelector('.mail-fields').hidden = true;
+            box.querySelector('.mail-sent').hidden = false;
+          } else {
+            fail('No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp al +502 6644 6325.');
+          }
+        });
+    });
+  });
+
   /* ---------- Formulario de cotización -> WhatsApp ---------- */
   document.querySelectorAll('[data-quote]').forEach(function (btn) {
     btn.addEventListener('click', function () {
