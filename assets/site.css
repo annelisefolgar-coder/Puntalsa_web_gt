@@ -34,6 +34,6 @@ img { max-width: 100%; }
   [style*="grid-template-columns"]:not(.keep-grid) > * { min-width: 0; }
   /* Barra superior: solo el teléfono */
   body > div > div:first-child > div > span:first-child { display: none !important; }
-  body > div > div:first-child a[href*="google.com/maps"] { display: none !important; }
+  body > div > div:first-child a[href*="maps"] { display: none !important; }
   h1 { font-size: min(40px, 10.5vw) !important; }
 }
