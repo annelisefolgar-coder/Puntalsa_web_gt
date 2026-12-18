@@ -44,9 +44,8 @@
   /* ---------- Catálogo PDF: formulario (nombre + correo) y descarga ---------- */
   var PDF = 'assets/catalogo-puntalsa-2026.pdf';
   // Cada solicitud llega por correo a ventas vía FormSubmit (sitio estático, sin servidor propio).
-  // La primera vez, FormSubmit manda a ventas1 un correo de activación que hay que confirmar.
-  var LEAD_URL = 'https://formsubmit.co/ajax/ventas1@puntalsa.com';
-  var LEAD_CC = 'ventas3@puntalsa.com';
+  // La primera vez, FormSubmit manda a gcomercial un correo de activación que hay que confirmar.
+  var LEAD_URL = 'https://formsubmit.co/ajax/gcomercial@puntalsa.com';
   function sendLead(name, email) {
     if (!window.fetch) return;
     fetch(LEAD_URL, {
@@ -55,7 +54,6 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: 'Descarga del catálogo 2026 · ' + name,
-        _cc: LEAD_CC,
         _replyto: email,
         _template: 'table',
         _captcha: 'false',
