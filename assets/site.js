@@ -113,8 +113,16 @@
     });
   }
 
-  /* ---------- Formulario "Escríbenos" de Contacto -> correo (FormSubmit) ---------- */
-  var MAIL_URL = 'https://formsubmit.co/ajax/gcomercial@puntalsa.com';
+  /* ---------- Formulario "Escríbenos" de Contacto -> un vendedor al azar (FormSubmit) ---------- */
+  // Cada cotización se asigna al azar a uno de los tres vendedores (reparto parejo con el tiempo).
+  // Los correos no se muestran en el sitio; van codificados aquí. Cuando cada vendedor active
+  // FormSubmit, conviene reemplazarlos por el alias aleatorio que FormSubmit les da.
+  var VENDORS = ['dmVudGFzMUBwdW50YWxzYS5jb20=', 'dmVudGFzMkBwdW50YWxzYS5jb20=', 'dmVudGFzM0BwdW50YWxzYS5jb20='];
+  function vendorUrl() {
+    var v = VENDORS[Math.floor(Math.random() * VENDORS.length)];
+    // Codificado en base64 (termina en =) o alias de FormSubmit tal cual.
+    return 'https://formsubmit.co/ajax/' + (/=$/.test(v) ? atob(v) : v);
+  }
   document.querySelectorAll('[data-mail-form]').forEach(function (box) {
     var btn = box.querySelector('[data-mail-submit]');
     var err = box.querySelector('.mail-error');
@@ -132,14 +140,14 @@
         if (key === 'Correo') email = v;
       }
       err.hidden = true;
-      data._subject = 'Mensaje desde la web · ' + name;
+      data._subject = 'Cotización desde la web · ' + name;
       data._replyto = email;
       data._template = 'table';
       data._captcha = 'false';
       btn.disabled = true;
       var label = btn.textContent;
       btn.textContent = 'Enviando…';
-      fetch(MAIL_URL, {
+      fetch(vendorUrl(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
