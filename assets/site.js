@@ -44,9 +44,8 @@
   /* ---------- Catálogo PDF: formulario (nombre + correo) y descarga ---------- */
   var PDF = 'assets/catalogo-puntalsa-2026.pdf';
   // Cada solicitud llega por correo a ventas vía FormSubmit (sitio estático, sin servidor propio).
-  // La primera vez, FormSubmit manda a ventas1 un correo de activación que hay que confirmar.
-  var LEAD_URL = 'https://formsubmit.co/ajax/ventas1@puntalsa.com';
-  var LEAD_CC = 'ventas3@puntalsa.com';
+  // La primera vez, FormSubmit manda a gcomercial un correo de activación que hay que confirmar.
+  var LEAD_URL = 'https://formsubmit.co/ajax/gcomercial@puntalsa.com';
   function sendLead(name, email) {
     if (!window.fetch) return;
     fetch(LEAD_URL, {
@@ -55,7 +54,6 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: 'Descarga del catálogo 2026 · ' + name,
-        _cc: LEAD_CC,
         _replyto: email,
         _template: 'table',
         _captcha: 'false',
@@ -114,6 +112,59 @@
       i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); catSubmit(modal); } });
     });
   }
+
+  /* ---------- Formulario "Escríbenos" de Contacto -> un vendedor al azar (FormSubmit) ---------- */
+  // Cada cotización se asigna al azar a uno de los tres vendedores (reparto parejo con el tiempo).
+  // Los correos no se muestran en el sitio; van codificados aquí. Cuando cada vendedor active
+  // FormSubmit, conviene reemplazarlos por el alias aleatorio que FormSubmit les da.
+  var VENDORS = ['dmVudGFzMUBwdW50YWxzYS5jb20=', 'dmVudGFzMkBwdW50YWxzYS5jb20=', 'dmVudGFzM0BwdW50YWxzYS5jb20='];
+  function vendorUrl() {
+    var v = VENDORS[Math.floor(Math.random() * VENDORS.length)];
+    // Codificado en base64 (termina en =) o alias de FormSubmit tal cual.
+    return 'https://formsubmit.co/ajax/' + (/=$/.test(v) ? atob(v) : v);
+  }
+  document.querySelectorAll('[data-mail-form]').forEach(function (box) {
+    var btn = box.querySelector('[data-mail-submit]');
+    var err = box.querySelector('.mail-error');
+    function fail(msg) { err.querySelector('.mail-error-msg').textContent = msg; err.hidden = false; }
+    btn.addEventListener('click', function () {
+      var fields = box.querySelectorAll('input, select, textarea');
+      var data = {}, name = '', email = '';
+      for (var i = 0; i < fields.length; i++) {
+        var el = fields[i], v = (el.value || '').trim();
+        if (el.required && !v) { if (el.reportValidity) el.reportValidity(); else el.focus(); return; }
+        if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { fail('Escribe un correo válido'); el.focus(); return; }
+        var key = el.getAttribute('data-label') || ('Dato ' + (i + 1));
+        if (v && v !== 'Seleccionar') data[key] = v;
+        if (key === 'Nombre') name = v;
+        if (key === 'Correo') email = v;
+      }
+      err.hidden = true;
+      data._subject = 'Cotización desde la web · ' + name;
+      data._replyto = email;
+      data._template = 'table';
+      data._captcha = 'false';
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = 'Enviando…';
+      fetch(vendorUrl(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && String(j.success) !== 'false'; }); })
+        .catch(function () { return false; })
+        .then(function (ok) {
+          btn.disabled = false;
+          btn.textContent = label;
+          if (ok) {
+            box.querySelector('.mail-fields').hidden = true;
+            box.querySelector('.mail-sent').hidden = false;
+          } else {
+            fail('No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp al +502 6644 6325.');
+          }
+        });
+    });
+  });
 
   /* ---------- Formulario de cotización -> WhatsApp ---------- */
   document.querySelectorAll('[data-quote]').forEach(function (btn) {
