@@ -44,7 +44,7 @@
   /* ---------- Envío de formularios por correo (Web3Forms) ---------- */
   // Cada llave de Web3Forms corresponde a un buzón; la llave no deja ver el correo.
   var KEYS = {
-    gcomercial: '',                 // gcomercial@puntalsa.com
+    gcomercial: '2f4f3677-092b-4f71-9125-a519825ac7f5', // gcomercial@puntalsa.com
     vendedores: ['', '', '']        // ventas1, ventas2, ventas3
   };
   function sendMail(key, subject, replyTo, fields) {
