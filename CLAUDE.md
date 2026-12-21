@@ -26,5 +26,5 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 ## Pendientes conocidos
 - Puntal B40: falta peso y origen.
 - FormSubmit: confirmar una vez el correo de activación en gcomercial, ventas1, ventas2 y ventas3; luego cambiar en `site.js` los correos de vendedores por el alias aleatorio de FormSubmit. Solo gcomercial es visible en el sitio.
-- Blog: el menú aún enlaza a project.puntalsa.com/blog.
+- Blog: `blog.html` (índice con filtro por tema) y un `blog-*.html` por artículo, generados desde el contenido del blog anterior. Faltan las fotos (espacios marcados con nombre de archivo sugerido) y confirmar origen/marca de colgantes y elevadores.
 - Dominio propio: pendiente de configurar (archivo CNAME + DNS) cuando la clienta lo apruebe.
