@@ -156,3 +156,13 @@
 .ph-img { border-style: solid; }
 .ph-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85); }
 .ph-img::before { z-index: 1; }
+
+/* Varias fotos juntas (una por elemento) */
+.ph-row { display: grid; gap: 14px; margin: 10px 0 34px; }
+.ph-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 600px; }
+.ph-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ph-row .ph-d { display: none; }
+.ph-row .ph-f { font-size: 9px; }
+.ph-row .ph svg { width: 26px; height: 26px; }
+.ph-cap { display: block; margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #111315; }
+@media (max-width: 640px) { .ph-row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
