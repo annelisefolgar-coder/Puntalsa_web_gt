@@ -41,27 +41,33 @@
     });
   }
 
+  /* ---------- Envío de formularios por correo (Web3Forms) ---------- */
+  // Cada llave de Web3Forms corresponde a un buzón; la llave no deja ver el correo.
+  var KEYS = {
+    gcomercial: '2f4f3677-092b-4f71-9125-a519825ac7f5', // gcomercial@puntalsa.com
+    vendedores: ['', '', '']        // ventas1, ventas2, ventas3
+  };
+  function sendMail(key, subject, replyTo, fields) {
+    if (!key || !window.fetch) return Promise.resolve(false);
+    var body = { access_key: key, subject: subject, from_name: 'Sitio web Puntalsa', botcheck: '' };
+    if (replyTo) body.replyto = replyTo;
+    for (var k in fields) body[k] = fields[k];
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, 15000);
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success === true; }); })
+      .catch(function () { return false; })
+      .then(function (ok) { if (timer) clearTimeout(timer); return ok; });
+  }
+
   /* ---------- Catálogo PDF: formulario (nombre + correo) y descarga ---------- */
   var PDF = 'assets/catalogo-puntalsa-2026.pdf';
-  // Cada solicitud llega por correo a ventas vía FormSubmit (sitio estático, sin servidor propio).
-  // La primera vez, FormSubmit manda a gcomercial un correo de activación que hay que confirmar.
-  var LEAD_URL = 'https://formsubmit.co/ajax/gcomercial@puntalsa.com';
   function sendLead(name, email) {
-    if (!window.fetch) return;
-    fetch(LEAD_URL, {
-      method: 'POST',
-      keepalive: true,
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'Descarga del catálogo 2026 · ' + name,
-        _replyto: email,
-        _template: 'table',
-        _captcha: 'false',
-        Nombre: name,
-        Correo: email,
-        Pagina: location.href
-      })
-    }).catch(function () {});
+    sendMail(KEYS.gcomercial, 'Descarga del catálogo 2026 · ' + name, email, { Nombre: name, Correo: email, Pagina: location.href });
   }
   function downloadPdf() {
     var a = document.createElement('a');
@@ -113,15 +119,11 @@
     });
   }
 
-  /* ---------- Formulario "Escríbenos" de Contacto -> un vendedor al azar (FormSubmit) ---------- */
+  /* ---------- Formulario "Escríbenos" de Contacto -> un vendedor al azar ---------- */
   // Cada cotización se asigna al azar a uno de los tres vendedores (reparto parejo con el tiempo).
-  // Los correos no se muestran en el sitio; van codificados aquí. Cuando cada vendedor active
-  // FormSubmit, conviene reemplazarlos por el alias aleatorio que FormSubmit les da.
-  var VENDORS = ['dmVudGFzMUBwdW50YWxzYS5jb20=', 'dmVudGFzMkBwdW50YWxzYS5jb20=', 'dmVudGFzM0BwdW50YWxzYS5jb20='];
-  function vendorUrl() {
-    var v = VENDORS[Math.floor(Math.random() * VENDORS.length)];
-    // Codificado en base64 (termina en =) o alias de FormSubmit tal cual.
-    return 'https://formsubmit.co/ajax/' + (/=$/.test(v) ? atob(v) : v);
+  function vendorKey() {
+    var ks = KEYS.vendedores.filter(Boolean);
+    return ks.length ? ks[Math.floor(Math.random() * ks.length)] : KEYS.gcomercial;
   }
   document.querySelectorAll('[data-mail-form]').forEach(function (box) {
     var btn = box.querySelector('[data-mail-submit]');
@@ -140,19 +142,10 @@
         if (key === 'Correo') email = v;
       }
       err.hidden = true;
-      data._subject = 'Cotización desde la web · ' + name;
-      data._replyto = email;
-      data._template = 'table';
-      data._captcha = 'false';
       btn.disabled = true;
       var label = btn.textContent;
       btn.textContent = 'Enviando…';
-      fetch(vendorUrl(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && String(j.success) !== 'false'; }); })
-        .catch(function () { return false; })
+      sendMail(vendorKey(), 'Cotización desde la web · ' + name, email, data)
         .then(function (ok) {
           btn.disabled = false;
           btn.textContent = label;
