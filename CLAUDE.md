@@ -11,6 +11,10 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 - Fichas técnicas: `assets/fichas/ficha-*.pdf`, descarga directa sin formulario. Solo llevan "Descargar ficha técnica" los productos con PDF propio (tradicional estándar, reforzado, europeo y galvanizado; plataformas, gradas, niveladores y ruedas; colgante; puntales 01 a 03, que comparten una sola ficha y un solo botón). Los demás no mencionan ficha técnica hasta que la clienta la envíe.
 - Al cambiar `site.css` o `site.js`, subir el `?v=` con que los enlazan todas las páginas (evita que el navegador use la versión vieja).
 - `assets/img/`: fotos y logos ya recortados y optimizados.
+- SEO e IA: `python3 _herramientas/seo.py` regenera en todas las páginas el bloque `seo:inicio … seo:fin` (título, descripción, canonical, Open Graph, datos estructurados) y también `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html` y las carpetas de redirección. Correrlo después de crear una página o cambiar un dato técnico, horario, teléfono o pregunta frecuente. Los títulos y datos se editan en el script, no en el HTML.
+- `preguntas-frecuentes.html`: respuestas cortas con datos que ya están en el sitio; si cambia un dato en una landing, cambiarlo también aquí y en `PRODUCTOS` de `seo.py`.
+- `assets/img/og/`: imagen de cada página al compartirla en WhatsApp y redes; se hace con `node _herramientas/vista-previa.js pagina.html`.
+- Carpetas sin más que un `index.html` (`venta-de-puntales/`, `andamios/`, etc.): redirecciones desde las direcciones del sitio anterior de puntalsa.com. No borrarlas.
 - `_diseno/`: respaldo de los artboards de Claude Design (`.dc.html` + `canvas.json`), solo referencia.
 
 ## Estilo y preferencias de la clienta
@@ -28,4 +32,6 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 - Puntal B40: falta peso y origen.
 - Web3Forms: faltan las 4 llaves (gcomercial, ventas1, ventas2, ventas3) en `KEYS` de `site.js`. FormSubmit se descartó: lento y con límite de envíos. Solo gcomercial es visible en el sitio.
 - Blog: `blog.html` (índice con filtro por tema) y un `blog-*.html` por artículo, con `assets/blog.css`. Falta una foto real de un pescante para "¿Cómo es un andamio colgante?" (hoy usa `colg-02`). Los colgantes son marca Tenyor; los elevadores van sin marca ni origen.
-- Dominio propio: pendiente de configurar (archivo CNAME + DNS) cuando la clienta lo apruebe.
+- Dominio: la clienta eligió puntalsa.com (hoy tiene el sitio anterior en WordPress). El día del cambio: Settings → Pages → Custom domain `puntalsa.com`, DNS sin tocar los registros MX del correo, y `BASE = "https://puntalsa.com/"` en `_herramientas/seo.py` y correrlo. No cambiar BASE antes.
+- Search Console puede avisar que a los productos les falta precio u oferta: es esperado, el sitio no publica precios. No inventar precios ni reseñas.
+- Por confirmar: Facebook correcto (el sitio enlaza `puntalsaguatemala`, el sitio anterior `puntalsagt`); por eso Facebook no está en `REDES` de `seo.py`. Carga máxima del andamio de fachada (30 kN/m², dato del catálogo, muy por encima de los 6 kN/m² de la clase más alta de EN 12811): no se usa en `seo.py` hasta confirmarla.

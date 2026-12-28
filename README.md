@@ -42,4 +42,5 @@ Para recibirlos por correo se puede conectar un servicio de formularios (Formspr
 1. En el repositorio: **Settings → Pages**.
 2. *Source*: **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
 3. Guarda. En uno o dos minutos el sitio queda en `https://<usuario>.github.io/<repositorio>/`.
-4. Para usar un dominio propio (ej. `www.puntalsa.com`), escríbelo en **Custom domain** y configura el DNS como indica GitHub.
+4. Al cambiar de dominio, edita `BASE` en `_herramientas/seo.py` y ejecuta `python3 _herramientas/seo.py`.
+5. Para usar un dominio propio (ej. `www.puntalsa.com`), escríbelo en **Custom domain** y configura el DNS como indica GitHub.

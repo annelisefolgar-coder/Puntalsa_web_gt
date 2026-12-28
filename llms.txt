@@ -1,0 +1,46 @@
+# Puntalsa
+
+> Puntalsa es una empresa guatemalteca que vende andamios, puntales, encofrado, elevadores, torres grúa y equipo de seguridad para obra. Asesora, calcula cantidades, entrega en todo Guatemala y capacita en el montaje.
+
+- Teléfono y WhatsApp: +502 6644 6325
+- Correo: gcomercial@puntalsa.com
+- Dirección: Arrazola I, Lote 42, Km 16.5 Carretera a El Salvador, Guatemala
+- Horario: lunes a jueves de 8:00 a 17:00; viernes de 8:00 a 16:00
+- Cobertura: los 22 departamentos de Guatemala. Entrega en 24 a 48 h en el área metropolitana y en 2 a 3 días en el interior (aplican restricciones)
+- Cotización en menos de 24 h
+
+## Productos
+
+- [Andamio de fachada certificado](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/andamio-de-fachada.html): marca Villalta; Certificación: EN 12810; Material: Acero S235JR; Marco: 2.00 m de alto × 1.05 m de profundidad; Paso entre marcos: 1.80 m; Fabricado en: Italia
+- [Andamio multidireccional Layher](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/andamio-multidireccional.html): marca Layher; Certificación europea: UNE-EN 12810-1; Aprobación técnica alemana: Z-8.22-64; Fabricado en: Alemania
+- [Andamio colgante eléctrico](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/andamio-colgante.html): marca Tenyor; Capacidad de carga: 630 kg; Largo total: 6 m; Altura máxima de trabajo: 100 m; Motores: 2 × 1.5 kW; Voltaje: 220 V, 60 Hz; Plataforma: Aluminio, módulos de 3 m, 2 m y 1 m
+- [Andamio tradicional](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/andamio-tradicional.html): marca SIRL; Modelos: Estándar, reforzado, europeo y galvanizado; Medidas del estándar: 1.50 × 1.50 × 1.50 m; Medidas del europeo: 2.00 × 2.15 × 1.00 m; Altura máxima recomendada: 10 m (5 secciones), siempre fijado a una estructura; Normas: UNE-EN 12810 y UNE-EN 12811; Fabricado en: Portugal
+- [Puntales telescópicos certificados](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/puntales-telescopicos.html): Modelo 01: 1.80 a 3.20 m; 1,800 kg a altura mínima y 870 kg a altura máxima; Modelo 02: 2.00 a 3.60 m; 1,800 kg a altura mínima y 801 kg a altura máxima; Modelo 03: 2.20 a 4.00 m; 1,800 kg a altura mínima y 758 kg a altura máxima; Modelo B40 galvanizado: 2.30 a 4.00 m; 3,060 kg a altura mínima y 1,020 kg a altura máxima; DIN EN 1065 clase B
+- [Encofrado modular y vigas H20](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/encofrado-y-cimbra.html): Vigas H20: Madera, EN 13377, 4.5 kg/m, longitudes de 1.95 a 5.90 m; Encofrado modular: Hasta 50 kN/m², 30 kg/m²; Uso: Muros, losas y columnas
+- [Sistema EasyDeck](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/sistema-easydeck.html): Paneles: Aluminio con cara de plywood; Espesor de losa: Hasta 30 cm
+- [Elevador de personal y carga](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/elevador-personal-y-carga.html): Capacidad: Hasta 2,000 kg por viaje; Velocidad de subida: 50 m por minuto; Cabina: Sencilla o doble
+- [Torre grúa](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/torre-grua.html): Capacidad máxima: 6 toneladas; Carga en punta: 1.35 t con la pluma de 60 m; Largo de pluma: De 30 a 60 m; Altura bajo gancho: 45 m autoestable; hasta 198 m anclada al edificio
+- [Plataforma receptora de materiales](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/plataforma-receptora.html): Capacidad de carga: 1,500 kg; Ancho: 2.00 m; Baranda: 1.10 m; Fabricada en: Europa
+- [Guardacuerpos, sistema de seguridad perimetral](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/guardacuerpos.html): Uso: Balcones, terrazas, escaleras, pasillos elevados y áreas técnicas
+- [Sistema de tubos de descarga de escombros](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/tubos-de-descarga.html): Material: Polipropileno de 4 mm con protección UV; Tubo: 1.12 m de alto, 7.40 kg; Boca de carga: 1.07 m de alto, entrada de 620 × 800 mm; Carga por soporte: Hasta 160 kg; Tubos entre soportes: Hasta 10
+
+## Empresa
+
+- [Quiénes somos: sistemas constructivos en Guatemala](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/acerca-de.html): Empresa guatemalteca de sistemas constructivos. Te acompañamos con asesoría, planos, cálculo de cantidades, entrega, montaje, desmontaje y postventa.
+- [Contacto y cotizaciones](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/contacto.html): Cotiza andamios, puntales y encofrado: WhatsApp y teléfono +502 6644 6325, gcomercial@puntalsa.com. Km 16.5 Carretera a El Salvador, Guatemala.
+- [Preguntas frecuentes sobre andamios y puntales](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/preguntas-frecuentes.html): Cuánto carga un puntal, qué andamio necesitas, en cuánto tiempo entregamos y cómo cotizar. Respuestas directas de Puntalsa, Guatemala.
+
+## Guías
+
+- [¿Cómo es un andamio colgante?](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-andamio-colgante.html): Sus partes, cómo funciona, sus ventajas y la diferencia entre el modelo manual y el eléctrico.
+- [Todo lo que debes saber sobre los andamios colgantes eléctricos](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-andamios-colgantes-electricos.html): Qué son, sus ventajas, en qué trabajos se usan y cómo operarlos de forma segura.
+- [Construcción con puntales](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-construccion-con-puntales.html): Qué es un puntal, qué beneficios tiene el puntal telescópico y qué accesorios lo complementan.
+- [Elevación de carga y personal en construcción](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-elevacion-de-carga.html): Elevadores y plataformas motorizadas: la forma más rápida y segura de mover gente y material en vertical.
+- [Errores comunes al montar andamios y cómo evitarlos](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-errores-al-montar-andamios.html): Base, anclajes y barandas: los tres errores que más accidentes provocan y qué hacer en cada caso.
+- [Uso seguro de escaleras y andamios en la construcción](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-escaleras-y-andamios.html): Cómo elegir, revisar y usar escaleras y andamios para prevenir accidentes en el trabajo en altura.
+- [Guía completa de andamios: tipos, usos y seguridad](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-guia-de-andamios.html): Los cinco tipos de andamio que más se usan en obra, para qué sirve cada uno y cómo trabajar seguro.
+- [¿Qué es un módulo de andamios?](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-modulo-de-andamios.html): Qué es un andamio, para qué se usa, cómo trabajar seguro y qué sistemas y accesorios tenemos.
+- [La importancia de comprar productos con certificación](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-productos-certificados.html): Qué es una certificación, qué ganas al exigirla y cómo saber si un equipo realmente la tiene.
+- [Puntales telescópicos: optimiza tu inventario de apuntalamiento](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-puntales-telescopicos.html): Por qué el puntal telescópico reemplaza al paral de madera y en qué trabajos lo puedes usar.
+- [La seguridad en la construcción](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-seguridad-en-la-construccion.html): Los riesgos más comunes en obra, las medidas básicas para controlarlos y los productos que te ayudan a cumplir.
+- [Nuestras soluciones de encofrado](https://annelisefolgar-coder.github.io/Puntalsa_web_gt/blog-soluciones-de-encofrado.html): Qué es el encofrado, por qué define el ritmo de tu obra y qué sistemas tenemos para columnas y losas.
