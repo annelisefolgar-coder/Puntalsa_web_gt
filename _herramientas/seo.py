@@ -71,7 +71,7 @@ PAGINAS = {
         "Tubos de descarga que bajan el escombro desde cualquier nivel al contenedor, con menos polvo y sin riesgo. Módulos encajables. Venta en Guatemala."),
 }
 
-# archivo: nombre, categoría, marca, {dato: valor}. Solo datos que ya están en la página o en su ficha.
+# archivo: nombre, categoría, marca, {dato: valor}. Fuente: fichas técnicas y catálogo, nunca el blog. Si difieren, manda la ficha.
 PRODUCTOS = {
     "andamio-de-fachada.html": ("Andamio de fachada certificado", "Andamios", "Villalta",
         {"Certificación": "EN 12810", "Material": "Acero S235JR", "Marco": "2.00 m de alto × 1.05 m de profundidad", "Paso entre marcos": "1.80 m", "Fabricado en": "Italia"}),
@@ -80,20 +80,20 @@ PRODUCTOS = {
     "andamio-colgante.html": ("Andamio colgante eléctrico", "Andamios", "Tenyor",
         {"Capacidad de carga": "630 kg", "Largo total": "6 m", "Altura máxima de trabajo": "100 m", "Motores": "2 × 1.5 kW", "Voltaje": "220 V, 60 Hz", "Plataforma": "Aluminio, módulos de 3 m, 2 m y 1 m"}),
     "andamio-tradicional.html": ("Andamio tradicional", "Andamios", "SIRL",
-        {"Modelos": "Estándar, reforzado, europeo y galvanizado", "Medidas del estándar": "1.50 × 1.50 × 1.50 m", "Medidas del europeo": "2.00 × 2.15 × 1.00 m", "Altura máxima recomendada": "10 m (5 secciones), siempre fijado a una estructura", "Normas": "UNE-EN 12810 y UNE-EN 12811", "Fabricado en": "Portugal"}),
+        {"Modelos": "Estándar, reforzado, europeo y galvanizado", "Medidas del estándar": "1.50 × 1.50 × 1.50 m", "Medidas del europeo": "2.00 × 2.15 × 1.00 m", "Carga recomendada": "454 kg (1,000 lbs)", "Altura máxima recomendada": "10 m (5 secciones), siempre fijado a una estructura", "Normas": "UNE-EN 12810 y UNE-EN 12811", "Fabricado en": "Portugal"}),
     "puntales-telescopicos.html": ("Puntales telescópicos certificados", "Apuntalamiento", None,
         {"Modelo 01": "1.80 a 3.20 m; 1,800 kg a altura mínima y 870 kg a altura máxima", "Modelo 02": "2.00 a 3.60 m; 1,800 kg a altura mínima y 801 kg a altura máxima", "Modelo 03": "2.20 a 4.00 m; 1,800 kg a altura mínima y 758 kg a altura máxima", "Modelo B40 galvanizado": "2.30 a 4.00 m; 3,060 kg a altura mínima y 1,020 kg a altura máxima; DIN EN 1065 clase B"}),
     "encofrado-y-cimbra.html": ("Encofrado modular y vigas H20", "Encofrado", None,
         {"Vigas H20": "Madera, EN 13377, 4.5 kg/m, longitudes de 1.95 a 5.90 m", "Encofrado modular": "Hasta 50 kN/m², 30 kg/m²", "Uso": "Muros, losas y columnas"}),
-    "sistema-easydeck.html": ("Sistema EasyDeck", "Encofrado", None,
+    "sistema-easydeck.html": ("Sistema EasyDeck", "Encofrado", "Villalta",
         {"Paneles": "Aluminio con cara de plywood", "Espesor de losa": "Hasta 30 cm"}),
     "elevador-personal-y-carga.html": ("Elevador de personal y carga", "Elevación y carga", None,
-        {"Capacidad": "Hasta 2,000 kg por viaje", "Velocidad de subida": "50 m por minuto", "Cabina": "Sencilla o doble"}),
+        {"Capacidad": "Hasta 2,000 kg por viaje", "Velocidad de subida": "50 m por minuto", "Cabina": "Sencilla o doble", "Voltaje": "480 V, 60 Hz, trifásico"}),
     "torre-grua.html": ("Torre grúa", "Elevación y carga", None,
         {"Capacidad máxima": "6 toneladas", "Carga en punta": "1.35 t con la pluma de 60 m", "Largo de pluma": "De 30 a 60 m", "Altura bajo gancho": "45 m autoestable; hasta 198 m anclada al edificio"}),
     "plataforma-receptora.html": ("Plataforma receptora de materiales", "Elevación y carga", None,
         {"Capacidad de carga": "1,500 kg", "Ancho": "2.00 m", "Baranda": "1.10 m", "Fabricada en": "Europa"}),
-    "guardacuerpos.html": ("Guardacuerpos, sistema de seguridad perimetral", "Seguridad en obra", None,
+    "guardacuerpos.html": ("Guardacuerpos, sistema de seguridad perimetral", "Seguridad en obra", "SIRL",
         {"Uso": "Balcones, terrazas, escaleras, pasillos elevados y áreas técnicas"}),
     "tubos-de-descarga.html": ("Sistema de tubos de descarga de escombros", "Seguridad en obra", None,
         {"Material": "Polipropileno de 4 mm con protección UV", "Tubo": "1.12 m de alto, 7.40 kg", "Boca de carga": "1.07 m de alto, entrada de 620 × 800 mm", "Carga por soporte": "Hasta 160 kg", "Tubos entre soportes": "Hasta 10"}),
