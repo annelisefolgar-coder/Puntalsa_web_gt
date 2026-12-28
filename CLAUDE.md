@@ -26,5 +26,5 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 ## Pendientes conocidos
 - Puntal B40: falta peso y origen.
 - Web3Forms: faltan las 4 llaves (gcomercial, ventas1, ventas2, ventas3) en `KEYS` de `site.js`. FormSubmit se descartó: lento y con límite de envíos. Solo gcomercial es visible en el sitio.
-- Blog: el menú aún enlaza a project.puntalsa.com/blog.
+- Blog: `blog.html` (índice con filtro por tema) y un `blog-*.html` por artículo, con `assets/blog.css`. Falta una foto real de un pescante para "¿Cómo es un andamio colgante?" (hoy usa `colg-02`). Los colgantes son marca Tenyor; los elevadores van sin marca ni origen.
 - Dominio propio: pendiente de configurar (archivo CNAME + DNS) cuando la clienta lo apruebe.
