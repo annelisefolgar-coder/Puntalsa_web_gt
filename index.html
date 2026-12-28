@@ -20,7 +20,7 @@
   @keyframes logoMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes pulseRing { 0% { transform: scale(1); opacity: .55; } 70% { transform: scale(1.9); opacity: 0; } 100% { transform: scale(1.9); opacity: 0; } }
 </style>
-<link rel="stylesheet" href="assets/site.css?v=20261228">
+<link rel="stylesheet" href="assets/site.css?v=20261229">
 <style>
 /* efectos hover/focus de esta página */
 [data-fx~="h0"]:hover{color:#ca292c !important}
@@ -132,7 +132,7 @@
     
 
     <div style="position:relative;background:#dededa;border-top:1px solid #d0d0cd">
-      <div style="max-width:1400px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(3,1fr)">
+      <div class="m-feats" style="max-width:1400px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(3,1fr)">
         <div style="padding:38px 40px 38px 0;border-right:1px solid #c6c6c2">
           <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ca292c;margin-bottom:12px">01 / Alcance</div>
           <div style="font-size:19px;font-weight:700;margin-bottom:8px">Envíos hacia toda Guatemala</div>
@@ -141,7 +141,7 @@
         <div style="padding:38px 40px;border-right:1px solid #c6c6c2">
           <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ca292c;margin-bottom:12px">02 / Servicio</div>
           <div style="font-size:19px;font-weight:700;margin-bottom:8px">Servicios de valor incluidos</div>
-          <p style="font-size:14.5px;line-height:1.55;color:#494949">Ingeniería, planos, capacitación de montaje y postventa recurrente.</p>
+          <p style="font-size:14.5px;line-height:1.55;color:#494949">Ingeniería, planos, capacitación de montaje y posventa recurrente.</p>
         </div>
         <div style="padding:38px 0 38px 40px">
           <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ca292c;margin-bottom:12px">03 / Estándar</div>
@@ -163,7 +163,7 @@
         
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px">
+      <div class="m-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px">
 
         <a href="andamio-de-fachada.html" style="background:#fff;color:#111315;display:flex;flex-direction:column;padding:12px;border:1px solid #d0d0cd;box-shadow:0 18px 44px -32px rgba(17,19,21,.35);transition:box-shadow .2s,border-color .2s" data-fx="h5">
           <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#d5d5d7">
@@ -289,7 +289,7 @@
           </div>
           <div style="padding:26px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1">
             <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:inherit;opacity:.5">10</span>
-            <h3 style="font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.15">Sistema de Seguridad Guarda Cuerpos</h3>
+            <h3 style="font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.15">Sistema de Seguridad Guardacuerpos</h3>
             <p style="font-size:14.5px;line-height:1.55;color:inherit;opacity:.72;flex:1">Barandal perimetral anclado a losa para prevenir caídas en bordes y huecos de obra.</p>
             <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:inherit;margin-top:8px">Más información →</span>
           </div>
@@ -355,7 +355,7 @@
           <div style="display:grid;grid-template-columns:80px 1fr;gap:28px;padding:34px 0;border-top:1px solid #c6c6c2;border-bottom:1px solid #c6c6c2">
             <span style="align-self:start;justify-self:start;background:#494949;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;padding:7px 10px;margin-top:4px">S—03</span>
             <div>
-              <h3 style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px">Visitas recurrentes postventa</h3>
+              <h3 style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px">Visitas recurrentes posventa</h3>
               <p style="font-size:16px;line-height:1.6;color:#494949;max-width:560px">Supervisión periódica en sitio para verificar condición del equipo y uso correcto.</p>
             </div>
           </div>
@@ -632,10 +632,22 @@
             <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#494949">Producto a cotizar</span>
             <select style="border:1px solid #d5d5d7;background:#fff;padding:14px 15px;font-size:15px;color:#111315;outline:none" data-fx="f11">
               <option>Seleccionar</option>
-              <option>Andamios</option>
-              <option>Apuntalamiento</option>
-              <option>Elevación y carga</option>
-              <option>Seguridad en obra</option>
+              <option>Andamio de fachada</option>
+              <option>Andamio multidireccional Layher</option>
+              <option>Andamio colgante eléctrico</option>
+              <option>Andamio tradicional</option>
+              <option>Otros andamios</option>
+              <option>Puntales telescópicos certificados</option>
+              <option>Encofrado y cimbra</option>
+              <option>Sistema EasyDeck</option>
+              <option>Apuntalamiento (otros)</option>
+              <option>Elevador de personal y carga</option>
+              <option>Torre grúa</option>
+              <option>Plataforma receptora</option>
+              <option>Elevación y carga (otros)</option>
+              <option>Guardacuerpos</option>
+              <option>Sistema de tubos de descarga de escombros</option>
+              <option>Seguridad en obra (otros)</option>
               <option>Otro</option>
             </select>
           </label>
@@ -760,6 +772,6 @@
   </div>
 
 <script>window.PUNTALSA_BLOG = [{"img": "assets/img/blog01v.webp", "alt": "Operador en montacargas junto a placas base de puntales en bodega Puntalsa", "num": "01", "cap": "Puntales · Construcción con puntales"}, {"img": "assets/img/blog02v.webp", "alt": "Andamio móvil con escalera de acceso interna y plataforma con barandal", "num": "02", "cap": "Seguridad · Trabajo en altura"}, {"img": "assets/img/blog03v.webp", "alt": "Cuadrilla con casco y arnés durante capacitación de montaje de andamio", "num": "03", "cap": "Montaje · Errores comunes"}];</script>
-<script src="assets/site.js?v=20261221"></script>
+<script src="assets/site.js?v=20261229"></script>
 </body>
 </html>
