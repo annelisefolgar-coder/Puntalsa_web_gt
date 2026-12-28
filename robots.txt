@@ -1,0 +1,6 @@
+# Buscadores y asistentes de IA (ChatGPT, Claude, Gemini, Perplexity, Copilot) son bienvenidos.
+User-agent: *
+Disallow: /_diseno/
+Disallow: /_herramientas/
+
+Sitemap: https://annelisefolgar-coder.github.io/Puntalsa_web_gt/sitemap.xml
