@@ -10,6 +10,8 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 - Catálogo: `assets/catalogo-puntalsa-2026.pdf` (versión comprimida del original de 36 MB). Se descarga tras pedir nombre y correo (modal en todas las páginas y formulario en Contacto); cada solicitud llega por Web3Forms a gcomercial@puntalsa.com.
 - Fichas técnicas: `assets/fichas/ficha-*.pdf`, descarga directa sin formulario. Solo llevan "Descargar ficha técnica" los productos con PDF propio (tradicional estándar, reforzado, europeo y galvanizado; plataformas, gradas, niveladores y ruedas; colgante; puntales 01 a 03, que comparten una sola ficha y un solo botón). Los demás no mencionan ficha técnica hasta que la clienta la envíe.
 - Al cambiar `site.css` o `site.js`, subir el `?v=` con que los enlazan todas las páginas (evita que el navegador use la versión vieja).
+- Móvil (≤980 px): `site.js` arma la lista de productos del menú (`.m-prods`) a partir del menú de escritorio; no se edita aparte. Clases para el teléfono en el HTML: `m-stats` (franja de datos), `m-cards` (productos de la homepage) y `m-feats`. Las rejillas con número + texto (`64px 1fr`) o dato + valor (`minmax(0,1fr) auto`) no pasan a una columna.
+- El encabezado es fijo: el contenedor usa `overflow-x: clip` (con `hidden` deja de fijarse).
 - `assets/img/`: fotos y logos ya recortados y optimizados.
 - `_diseno/`: respaldo de los artboards de Claude Design (`.dc.html` + `canvas.json`), solo referencia.
 

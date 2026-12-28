@@ -166,3 +166,14 @@
 .ph-row .ph svg { width: 26px; height: 26px; }
 .ph-cap { display: block; margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #111315; }
 @media (max-width: 640px) { .ph-row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Dentro del artículo, el color de los enlaces no pisa el de los botones */
+.bl-ask .bl-btn, .bl-ask .bl-btn:hover { border-bottom-width: 1px; }
+.bl-ask .bl-btn:not(.bl-btn-d) { color: #fff !important; border-color: #ca292c; }
+.bl-ask .bl-btn-d { border-color: #111315 !important; }
+@media (max-width: 640px) {
+  .bl-ask { padding: 26px 22px; }
+  .bl-ask .bl-cta-b { display: grid; }
+  .bl-ask .bl-btn { justify-content: center; min-height: 50px; }
+  .bl-chip { min-height: 44px; }
+}

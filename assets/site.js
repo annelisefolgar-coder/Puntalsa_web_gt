@@ -3,23 +3,42 @@
   var WA = '50266446325';
   function wa(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
-  /* ---------- Menú de productos ---------- */
+  /* ---------- Menú de productos (escritorio) ---------- */
+  var small = window.matchMedia('(max-width: 980px)');
   document.querySelectorAll('.prod-wrap').forEach(function (wrap) {
     var menu = wrap.querySelector('.prod-menu');
+    var link = wrap.querySelector('a');
     if (!menu) return;
-    var t;
+    var t, pickT, touch = false, wasOpen = false;
     function open() { clearTimeout(t); menu.hidden = false; }
-    function close() { clearTimeout(t); t = setTimeout(function () { menu.hidden = true; }, 140); }
-    wrap.addEventListener('mouseenter', open);
-    wrap.addEventListener('mouseleave', close);
+    function close() { clearTimeout(t); t = setTimeout(function () { menu.hidden = true; }, 220); }
+    function isMouse(e) { return e.pointerType === 'mouse'; }
+    wrap.addEventListener('pointerenter', function (e) { if (isMouse(e)) open(); });
+    wrap.addEventListener('pointerleave', function (e) { if (isMouse(e)) close(); });
     wrap.addEventListener('focusin', open);
     wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) close(); });
+    // Con el dedo no hay "pasar por encima": el toque abre o cierra la lista en vez de navegar.
+    link.addEventListener('pointerdown', function (e) { touch = !isMouse(e); wasOpen = !menu.hidden; });
+    link.addEventListener('click', function (e) {
+      if (small.matches || !touch) return;
+      e.preventDefault();
+      touch = false;
+      if (wasOpen) { clearTimeout(t); menu.hidden = true; } else open();
+    });
+    document.addEventListener('pointerdown', function (e) { if (!wrap.contains(e.target)) menu.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.hidden = true; });
     function pick(k) {
+      clearTimeout(pickT);
       menu.querySelectorAll('.pm-cat').forEach(function (c) { c.classList.toggle('is-on', c.dataset.cat === k); });
       menu.querySelectorAll('.pm-list').forEach(function (l) { l.hidden = l.dataset.list !== k; });
     }
     menu.querySelectorAll('.pm-cat').forEach(function (c) {
-      c.addEventListener('mouseenter', function () { pick(c.dataset.cat); });
+      c.tabIndex = 0;
+      c.setAttribute('role', 'button');
+      // Pequeña espera: cruzar en diagonal hacia los productos no cambia de categoría.
+      c.addEventListener('pointerenter', function (e) { if (isMouse(e)) { clearTimeout(pickT); pickT = setTimeout(function () { pick(c.dataset.cat); }, 110); } });
+      c.addEventListener('pointerleave', function () { clearTimeout(pickT); });
+      c.addEventListener('focus', function () { pick(c.dataset.cat); });
       c.addEventListener('click', function () { pick(c.dataset.cat); });
     });
   });
@@ -28,18 +47,87 @@
   var header = document.querySelector('header');
   if (header) {
     var row = header.firstElementChild;
+    var nav = header.querySelector('nav');
     var btn = document.createElement('button');
     btn.className = 'nav-toggle';
     btn.type = 'button';
-    btn.setAttribute('aria-label', 'Abrir menú');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-    row.insertBefore(btn, row.children[1]);
-    btn.addEventListener('click', function () {
-      var on = header.classList.toggle('nav-open');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>';
+    row.appendChild(btn);
+
+    // Lista de productos para el dedo: todos a la vista, agrupados por categoría (sale del menú de escritorio).
+    var wrap = nav.querySelector('.prod-wrap'), prodLink = wrap && wrap.querySelector('a'), list;
+    if (wrap) {
+      list = document.createElement('div');
+      list.className = 'm-prods';
+      list.id = 'm-prods';
+      list.hidden = true;
+      wrap.querySelectorAll('.pm-cat').forEach(function (c) {
+        var h = document.createElement('div');
+        h.className = 'm-cat';
+        h.textContent = c.firstElementChild.textContent;
+        list.appendChild(h);
+        wrap.querySelectorAll('.pm-list[data-list="' + c.dataset.cat + '"] a').forEach(function (a) {
+          var n = document.createElement('a');
+          n.href = a.getAttribute('href');
+          n.className = 'm-item';
+          n.textContent = a.textContent.trim();
+          if (n.pathname === location.pathname) n.setAttribute('aria-current', 'page');
+          list.appendChild(n);
+        });
+      });
+      wrap.appendChild(list);
+      prodLink.addEventListener('click', function (e) {
+        if (!small.matches) return;
+        e.preventDefault();
+        setProds(list.hidden);
+      });
+    }
+    function setProds(on) {
+      if (!list) return;
+      list.hidden = !on;
+      wrap.classList.toggle('is-open', on);
+      if (small.matches) prodLink.setAttribute('aria-expanded', on ? 'true' : 'false');
+      else prodLink.removeAttribute('aria-expanded');
+    }
+    var cat = document.createElement('a');
+    cat.className = 'm-only';
+    cat.href = '#catalogo';
+    cat.setAttribute('data-open-cat', '');
+    cat.textContent = 'Catálogo PDF';
+    nav.appendChild(cat);
+
+    var setNav = function (on) {
+      header.classList.toggle('nav-open', on);
+      document.documentElement.classList.toggle('nav-lock', on);
       btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú');
+      if (on) { nav.style.maxHeight = (window.innerHeight - row.getBoundingClientRect().bottom) + 'px'; nav.scrollTop = 0; }
+      else { nav.style.maxHeight = ''; setProds(false); }
+    };
+    setNav(false);
+    btn.addEventListener('click', function () { setNav(!header.classList.contains('nav-open')); });
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (a && a !== prodLink && small.matches) setNav(false);
+    });
+    document.addEventListener('click', function (e) { if (header.classList.contains('nav-open') && !header.contains(e.target)) setNav(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('nav-open')) { setNav(false); btn.focus(); } });
+    window.addEventListener('resize', function () {
+      if (!header.classList.contains('nav-open')) return;
+      if (!small.matches) setNav(false);
+      else nav.style.maxHeight = (window.innerHeight - row.getBoundingClientRect().bottom) + 'px';
     });
   }
+
+  /* ---------- Formularios en el teléfono ---------- */
+  // Autocompletar del teléfono, y ocultar el botón flotante de WhatsApp mientras se escribe.
+  var AUTO = { 'Nombre': 'given-name', 'Apellidos': 'family-name', 'correo@empresa.com': 'email', '5555 5555': 'tel' };
+  document.querySelectorAll('input[placeholder]').forEach(function (i) {
+    if (!i.autocomplete && AUTO[i.placeholder]) i.autocomplete = AUTO[i.placeholder];
+  });
+  var isField = function (el) { return el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName); };
+  document.addEventListener('focusin', function (e) { document.documentElement.classList.toggle('is-typing', isField(e.target)); });
+  document.addEventListener('focusout', function (e) { if (!isField(e.relatedTarget)) document.documentElement.classList.remove('is-typing'); });
 
   /* ---------- Envío de formularios por correo (Web3Forms) ---------- */
   // Cada llave de Web3Forms corresponde a un buzón; la llave no deja ver el correo.
