@@ -10,6 +10,8 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 - Catálogo: `assets/catalogo-puntalsa-2026.pdf` (versión comprimida del original de 36 MB). Se descarga tras pedir nombre y correo (modal en todas las páginas y formulario en Contacto); cada solicitud llega por Web3Forms a gcomercial@puntalsa.com.
 - Fichas técnicas: `assets/fichas/ficha-*.pdf`, descarga directa sin formulario. Solo llevan "Descargar ficha técnica" los productos con PDF propio (tradicional estándar, reforzado, europeo y galvanizado; plataformas, gradas, niveladores y ruedas; colgante; puntales 01 a 03, que comparten una sola ficha y un solo botón). Los demás no mencionan ficha técnica hasta que la clienta la envíe.
 - Al cambiar `site.css` o `site.js`, subir el `?v=` con que los enlazan todas las páginas (evita que el navegador use la versión vieja).
+- Móvil (≤980 px): `site.js` arma la lista de productos del menú (`.m-prods`) a partir del menú de escritorio; no se edita aparte. Clases para el teléfono en el HTML: `m-stats` (franja de datos), `m-cards` (productos de la homepage) y `m-feats`. Las rejillas con número + texto (`64px 1fr`) o dato + valor (`minmax(0,1fr) auto`) no pasan a una columna.
+- El encabezado es fijo: el contenedor usa `overflow-x: clip` (con `hidden` deja de fijarse).
 - `assets/img/`: fotos y logos ya recortados y optimizados.
 - SEO e IA: `python3 _herramientas/seo.py` regenera en todas las páginas el bloque `seo:inicio … seo:fin` (título, descripción, canonical, Open Graph, datos estructurados) y también `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html` y las carpetas de redirección. Correrlo después de crear una página o cambiar un dato técnico, horario, teléfono o pregunta frecuente. Los títulos y datos se editan en el script, no en el HTML.
 - `preguntas-frecuentes.html`: respuestas cortas con datos que ya están en el sitio; si cambia un dato en una landing, cambiarlo también aquí y en `PRODUCTOS` de `seo.py`.
@@ -25,6 +27,7 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 - Logos de marcas aliadas (Layher, Villalta, SIRL) en sus colores originales, en caja blanca con borde de 2px #ca292c a todo el ancho de la columna. Secciones de marca en versión clara (fondo blanco).
 - Fotos recortadas al espacio: hero de landing 4:5, tarjetas de modelo 4:3, zooms de accesorios 1:1, blog de la homepage 4:5.
 - Texto del hero de la homepage alineado a la izquierda.
+- Datos de producto: la fuente son las fichas técnicas y el catálogo, nunca el blog. Si difieren entre sí, el sitio usa la ficha.
 - Corregir errores de ortografía evidentes; respetar los cambios manuales que haga la clienta.
 - Señalar riesgos de contenido (logos de terceros en fotos, origen del producto contradictorio, etc.).
 

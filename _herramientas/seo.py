@@ -38,7 +38,7 @@ PAGINAS = {
     "index.html": ("Andamios, puntales y encofrado en Guatemala | Puntalsa",
         "Venta de andamios, puntales, encofrado, elevadores y equipo de seguridad para obra en Guatemala. Asesoría, planos y entrega en todo el país. Cotiza en 24 h."),
     "acerca-de.html": ("Quiénes somos: sistemas constructivos en Guatemala | Puntalsa",
-        "Empresa guatemalteca de sistemas constructivos. Te acompañamos con asesoría, planos, cálculo de cantidades, entrega, montaje, desmontaje y postventa."),
+        "Empresa guatemalteca de sistemas constructivos. Te acompañamos con asesoría, planos, cálculo de cantidades, entrega, montaje, desmontaje y posventa."),
     "contacto.html": ("Contacto y cotizaciones | Puntalsa Guatemala",
         "Cotiza andamios, puntales y encofrado: WhatsApp y teléfono +502 6644 6325, gcomercial@puntalsa.com. Km 16.5 Carretera a El Salvador, Guatemala."),
     "preguntas-frecuentes.html": ("Preguntas frecuentes sobre andamios y puntales | Puntalsa",
