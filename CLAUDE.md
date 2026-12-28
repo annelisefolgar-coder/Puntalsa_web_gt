@@ -27,6 +27,7 @@ Publicado con GitHub Pages desde `main` (raíz). Este repositorio es la fuente d
 - Logos de marcas aliadas (Layher, Villalta, SIRL) en sus colores originales, en caja blanca con borde de 2px #ca292c a todo el ancho de la columna. Secciones de marca en versión clara (fondo blanco).
 - Fotos recortadas al espacio: hero de landing 4:5, tarjetas de modelo 4:3, zooms de accesorios 1:1, blog de la homepage 4:5.
 - Texto del hero de la homepage alineado a la izquierda.
+- Puntalsa solo vende equipo; no alquila (confirmado por la clienta).
 - Datos de producto: la fuente son las fichas técnicas y el catálogo, nunca el blog. Si difieren entre sí, el sitio usa la ficha.
 - Corregir errores de ortografía evidentes; respetar los cambios manuales que haga la clienta.
 - Señalar riesgos de contenido (logos de terceros en fotos, origen del producto contradictorio, etc.).
