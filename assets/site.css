@@ -9,6 +9,17 @@ img { max-width: 100%; }
 .pm-item:hover { background: #f4f4f2; color: #ca292c; }
 .pm-list[hidden], .prod-menu[hidden], .cat-modal[hidden], .cat-sent[hidden], .cat-form[hidden], .cat-error[hidden], .mail-fields[hidden], .mail-sent[hidden], .mail-error[hidden] { display: none !important; }
 
+/* Descarga de fichas técnicas */
+.ficha-btn, .ficha-link { display: inline-flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #111315; }
+.ficha-btn svg, .ficha-link svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #ca292c; stroke-width: 2; }
+.ficha-btn { justify-content: center; padding: 15px 22px; border: 1px solid #111315; background: #fff; }
+.ficha-btn:hover { background: #111315; color: #fff; }
+.ficha-btn:hover svg { stroke: #fff; }
+.ficha-card { margin-top: 12px; }
+.ficha-solo { margin-top: 32px; }
+.ficha-link { align-self: flex-start; margin-top: 6px; padding: 6px 0; }
+.ficha-link:hover { color: #ca292c; }
+
 /* Botón de menú en móvil */
 .nav-toggle { display: none; width: 44px; height: 44px; border: 1px solid #d0d0cd; background: #fff; color: #111315; align-items: center; justify-content: center; cursor: pointer; }
 
