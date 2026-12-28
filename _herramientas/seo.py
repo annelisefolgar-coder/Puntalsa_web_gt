@@ -25,6 +25,7 @@ TEL = "+50266446325"
 CORREO = "gcomercial@puntalsa.com"
 MAPA = "https://maps.app.goo.gl/tz1N9YJ3KxGXFpER9"
 REDES = [
+    "https://www.facebook.com/puntalsaguatemala",
     "https://www.instagram.com/puntalsa_guatemala/",
     "https://www.linkedin.com/company/puntalsa/",
 ]
